@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odyssée Manga : La Mission de Nabila & Adam</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Manga / Sci-Fi rondes et ultra-lisibles (Fredoka & Nunito) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Palette Sci-Fi Manga enrichie en Violet & Orange (couleurs préférées d'Adam), harmonieuse et confortable */
+        :root {
+            --cosmos-violet-dark: #1A0B2E;
+            --cosmos-violet-mid: #2E1065;
+            --cosmos-purple: #7C3AED;
+            --solar-orange: #F97316;
+            --solar-amber: #FB923C;
+            --star-gold: #FBBF24;
+            --neon-cyan: #22D3EE;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 18% 15%, #4C1D95 0%, #240B4C 45%, #120726 100%);
+            color: #F8FAFC;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+        }
+
+        /* Fond étoilé subtil violet & orange */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(2px 2px at 45px 65px, #FB923C, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 140px 190px, #C084FC, rgba(0,0,0,0)),
+                radial-gradient(2.5px 2.5px at 260px 85px, #FBBF24, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 340px 250px, #38BDF8, rgba(0,0,0,0));
+            background-size: 380px 320px;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        h1, h2, h3, .font-manga {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.01em;
+        }
+
+        /* Encadrés style Manga / Cockpit Futuriste Violet & Orange */
+        .manga-panel {
+            background: linear-gradient(155deg, rgba(46, 16, 101, 0.92) 0%, rgba(26, 11, 46, 0.96) 100%);
+            border: 3px solid rgba(251, 146, 60, 0.65);
+            box-shadow: 0 14px 36px rgba(10, 4, 24, 0.65), inset 0 0 24px rgba(168, 85, 247, 0.22);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Animations fluides et rigolotes */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-13px) scale(1.06); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        /* Animations variées de Ryu le Dragon lors des chatouilles */
+        @keyframes dragonGiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.08) translateY(-6px); }
+            40% { transform: rotate(10deg) scale(1.08) translateY(-4px); }
+            60% { transform: rotate(-8deg) scale(1.06); }
+            80% { transform: rotate(8deg) scale(1.06); }
+        }
+
+        @keyframes dragonGrumpyShake {
+            0%, 100% { transform: translateX(0) scale(1); }
+            20% { transform: translateX(-9px) rotate(-4deg) scale(1.04); }
+            40% { transform: translateX(9px) rotate(4deg) scale(1.04); }
+            60% { transform: translateX(-7px) rotate(-3deg); }
+            80% { transform: translateX(7px) rotate(3deg); }
+        }
+
+        @keyframes dragonJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-20px) scale(1.12); }
+            70% { transform: translateY(4px) scale(0.95); }
+        }
+
+        @keyframes wingFlapLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-22deg); }
+        }
+
+        @keyframes wingFlapRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(22deg); }
+        }
+
+        @keyframes popFeedback {
+            0% { opacity: 1; transform: translateY(0) scale(0.85); }
+            50% { opacity: 1; transform: translateY(-28px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-48px) scale(1); }
+        }
+
+        @keyframes zzzFloat {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+            50% { opacity: 1; transform: translate(12px, -18px) scale(1); }
+            100% { opacity: 0; transform: translate(24px, -36px) scale(1.2); }
+        }
+
+        @keyframes haloPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(249, 115, 22, 0.55), 0 0 34px rgba(168, 85, 247, 0.35); }
+            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.85), 0 0 50px rgba(249, 115, 22, 0.65); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .anim-giggle {
+            animation: dragonGiggle 0.55s ease-in-out;
+        }
+
+        .anim-grumpy {
+            animation: dragonGrumpyShake 0.5s ease-in-out;
+        }
+
+        .anim-jump {
+            animation: dragonJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .wing-flap-l {
+            transform-origin: 55px 115px;
+            animation: wingFlapLeft 0.35s ease-in-out 2;
+        }
+
+        .wing-flap-r {
+            transform-origin: 145px 115px;
+            animation: wingFlapRight 0.35s ease-in-out 2;
+        }
+
+        .feedback-bubble {
+            position: absolute;
+            pointer-events: none;
+            animation: popFeedback 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 50;
+            white-space: nowrap;
+        }
+
+        .zzz-anim {
+            animation: zzzFloat 2.5s infinite ease-in-out;
+        }
+        .zzz-anim-delay {
+            animation: zzzFloat 2.5s infinite ease-in-out 1.2s;
+        }
+
+        .vault-glow {
+            animation: haloPulse 3s infinite ease-in-out;
+        }
+
+        /* Boutons style Manga 3D tactiles */
+        .btn-manga {
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(12, 5, 28, 0.7);
+        }
+        .btn-manga:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+        }
+        .btn-manga:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(12, 5, 28, 0.7);
+        }
+
+        .hidden-screen {
+            display: none !important;
+        }
+
+        /* Arène de la Mission 1 */
+        #cosmic-arena {
+            position: relative;
+            width: 100%;
+            height: 330px;
+            background: radial-gradient(circle at center, rgba(88, 28, 135, 0.75) 0%, rgba(19, 7, 38, 0.92) 100%);
+            border-radius: 24px;
+            border: 2px solid rgba(251, 146, 60, 0.55);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .cosmic-orb {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(168, 85, 247, 0.3));
+            border: 2px solid rgba(251, 191, 36, 0.8);
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+            user-select: none;
+        }
+        .cosmic-orb:active {
+            transform: scale(0.85);
+        }
+
+        /* Styles spécifiques du Mini-Labyrinthe Procédural (Mission 4) */
+        .maze-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+            background: rgba(18, 7, 38, 0.9);
+            padding: 8px;
+            border-radius: 20px;
+            border: 3px solid #FB923C;
+            box-shadow: 0 0 28px rgba(249, 115, 22, 0.3);
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .maze-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .maze-cell {
+                font-size: 1.6rem;
+            }
+        }
+
+        .maze-wall {
+            background: linear-gradient(135deg, #581C87 0%, #3B0764 100%);
+            border: 1px solid rgba(251, 146, 60, 0.4);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.12);
+        }
+
+        .maze-path {
+            background: rgba(46, 16, 101, 0.55);
+            border: 1px solid rgba(192, 132, 252, 0.22);
+            cursor: pointer;
+        }
+        .maze-path:hover {
+            background: rgba(249, 115, 22, 0.25);
+        }
+
+        .maze-player {
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.55) 0%, rgba(168, 85, 247, 0.35) 100%);
+            border: 2px solid #FBBF24;
+            transform: scale(1.06);
+            z-index: 10;
+        }
+
+        .maze-goal {
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, rgba(124, 58, 237, 0.3) 100%);
+            border: 2px dashed #22D3EE;
+        }
+
+        /* Carte Finale Style Manga Holographique Violet & Orange */
+        .manga-card-frame {
+            background: linear-gradient(145deg, #3B0764 0%, #4C1D95 45%, #7C2D12 100%);
+            border: 4px solid #FB923C;
+            box-shadow: 0 0 38px rgba(249, 115, 22, 0.45), 0 0 65px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Trame de points style bande dessinée / manga */
+        .halftone-bg {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.5px, transparent 1.5px);
+            background-size: 14px 14px;
+        }
+
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-3 sm:p-6">
+
+    <!-- Canvas pour les étoiles filantes dorées et argentées -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Barre supérieure : Titre, Sons doux & Personnalisation -->
+    <header class="w-full max-w-2xl flex items-center justify-between mb-3 z-30">
+        <div class="flex items-center gap-2 bg-purple-950/85 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-orange-400/50 shadow-lg">
+            <span class="text-xl">🐉</span>
+            <span class="font-manga font-bold text-sm sm:text-base bg-gradient-to-r from-orange-300 via-amber-200 to-purple-300 bg-clip-text text-transparent">
+                Odyssée Manga
+            </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Bouton Son Doux (Désactivé par défaut pour le confort sensoriel) -->
+            <button id="sound-toggle" onclick="toggleSound()" class="flex items-center gap-1.5 bg-purple-950/85 hover:bg-purple-900 text-orange-200 px-3.5 py-2 rounded-2xl border border-orange-400/50 text-xs sm:text-sm font-bold transition cursor-pointer shadow-md" title="Activer ou couper les effets sonores doux">
+                <span id="sound-icon" class="text-base sm:text-lg">🔇</span>
+                <span id="sound-label" class="hidden sm:inline">Sons coupés</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Barre de progression globale des 5 missions -->
+    <div id="global-progress-wrap" class="w-full max-w-2xl mb-4 z-20 hidden">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-orange-300 mb-1.5 px-1">
+            <span id="global-step-label">Mission 1 / 5</span>
+            <span id="global-step-percent" class="text-purple-200">20%</span>
+        </div>
+        <div class="w-full h-3 bg-purple-950/90 rounded-full p-0.5 border border-orange-400/50 overflow-hidden">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-orange-400 to-amber-300 rounded-full transition-all duration-500" style="width: 20%;"></div>
+        </div>
+    </div>
+
+    <!-- Conteneur Principal Centré -->
+    <main class="w-full max-w-2xl flex-grow flex flex-col items-center justify-center z-20 my-auto">
+
+        <!-- ========================================================= -->
+        <!-- ÉCRAN 0 : ACCUEIL SCI-FI MANGA VIOLET & ORANGE            -->
+        <!-- ========================================================= -->
+        <section id="screen-intro" class="w-full manga-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 bg-orange-500/25 border border-orange-400/60 text-orange-200 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-4">
+                <span>🛸</span>
+                <span>Transmission Spéciale pour Nabila & Adam !</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-4 animate-float-slow inline-block drop-shadow-[0_0_18px_rgba(249,115,22,0.65)]">
+                🐉🚀🦊
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-bold text-white mb-3 leading-tight">
+                La Quête Galactique :<br>
+                <span class="bg-gradient-to-r from-orange-300 via-amber-200 to-purple-300 bg-clip-text text-transparent">
+                    Le Coffre des Dragons Étoilés
+                </span>
+            </h1>
+
+            <p class="text-purple-100 text-base sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed">
+                Pas de chrono, pas de Game Over ! Accomplis <strong>5 petites missions super cool</strong> avec <strong>Ryu le Dragon</strong> et le <strong>Renard Astronaute</strong> pour débloquer votre carte surprise !
+            </p>
+
+            <button onclick="startMission1()" class="btn-manga bg-gradient-to-r from-orange-500 via-amber-500 to-orange-400 text-slate-950 font-manga text-xl sm:text-2xl font-bold px-8 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                <span>Démarrer la Mission !</span>
+                <span>⚡</span>
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MISSION 1 : ATTRAPE LES 8 ÉTOILES D'ÉNERGIE COSMIQUE      -->
+        <!-- ========================================================= -->
+        <section id="screen-step1" class="hidden-screen w-full manga-panel rounded-3xl p-5 sm:p-8 text-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+                <span class="bg-purple-500/30 border border-purple-400/60 text-purple-200 px-3 py-1 rounded-full">Mission 1 : Énergie</span>
+                <span id="step1-counter" class="text-orange-300 text-base font-extrabold">0 / 8 étoiles</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">
+                Charge le Réacteur du Vaisseau ! ⚡
+            </h2>
+            <p class="text-purple-200 text-sm sm:text-base mb-4">
+                Touche les <strong>8 objets cosmiques</strong> qui flottent pour recharger les boucliers manga.
+            </p>
+
+            <!-- Jauge d'énergie violet & orange -->
+            <div class="w-full h-4 bg-purple-950 rounded-full overflow-hidden p-0.5 mb-4 border border-orange-400/50">
+                <div id="mood-bar" class="h-full bg-gradient-to-r from-purple-500 via-orange-400 to-amber-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <!-- Arène Spatiale -->
+            <div id="cosmic-arena"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MISSION 2 : RÉVEILLER RYU LE BÉBÉ DRAGON COSMIQUE         -->
+        <!-- ========================================================= -->
+        <section id="screen-step2" class="hidden-screen w-full manga-panel rounded-3xl p-6 sm:p-10 text-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-3">
+                <span class="bg-orange-500/25 border border-orange-400/60 text-orange-200 px-3 py-1 rounded-full">Mission 2 : Dragon</span>
+                <span id="step2-counter" class="text-amber-300 text-base font-extrabold">Chatouilles : 0 / 5</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                Chut... Ryu le Bébé Dragon dort ! 🐉💤
+            </h2>
+            <p class="text-purple-200 text-base mb-5">
+                Il garde la carte stellaire sous son aile ! Fais-lui <strong>5 chatouilles</strong> en appuyant sur lui pour le réveiller.
+            </p>
+
+            <div class="relative inline-block my-1 w-full max-w-md">
+                <!-- Bulle Manga du Dragon -->
+                <div id="dragon-speech" class="bg-purple-950/95 border-2 border-orange-400 text-orange-100 font-bold px-5 py-3 rounded-2xl shadow-lg mb-4 text-base sm:text-lg min-h-[60px] flex items-center justify-center transition-all">
+                    "Grrr... Zzz... Je rêve de pizzas cosmiques..."
+                </div>
+
+                <!-- Bouton Géant Bébé Dragon Manga SVG (Palette Violet & Orange) -->
+                <button id="dragon-btn" onclick="tickleDragon()" class="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto bg-gradient-to-b from-purple-800 to-indigo-950 hover:from-purple-700 hover:to-indigo-900 rounded-full border-4 border-orange-400 shadow-[0_0_32px_rgba(249,115,22,0.5)] flex items-center justify-center cursor-pointer transition-transform active:scale-95 focus:outline-none">
+                    
+                    <svg id="dragon-svg" class="w-36 h-36 sm:w-40 sm:h-40 transition-transform duration-300" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Petites ailes cyber-dragon orange vif -->
+                        <g id="dragon-wing-left">
+                            <path d="M55 105 C20 82, 16 115, 38 132 C26 138, 36 148, 56 136 Z" fill="#F97316" stroke="#FED7AA" stroke-width="3"/>
+                        </g>
+                        <g id="dragon-wing-right">
+                            <path d="M145 105 C180 82, 184 115, 162 132 C174 138, 164 148, 144 136 Z" fill="#F97316" stroke="#FED7AA" stroke-width="3"/>
+                        </g>
+                        <!-- Cornes dorées -->
+                        <path d="M72 60 L58 30 L84 52 Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M128 60 L142 30 L116 52 Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Crête étoilée orange -->
+                        <polygon points="100,26 106,45 94,45" fill="#FB923C"/>
+                        <!-- Tête de dragon manga violet électrique -->
+                        <rect x="55" y="52" width="90" height="96" rx="44" fill="#8B5CF6" stroke="#DDD6FE" stroke-width="4"/>
+                        <!-- Ventre / Museau clair -->
+                        <ellipse cx="100" cy="122" rx="34" ry="24" fill="#F3E8FF"/>
+                        <!-- Narines -->
+                        <circle cx="90" cy="114" r="3.5" fill="#5B21B6"/>
+                        <circle cx="110" cy="114" r="3.5" fill="#5B21B6"/>
+                        <!-- Petite fumée rigolote (visible quand grognon) -->
+                        <g id="dragon-smoke" class="hidden">
+                            <circle cx="76" cy="112" r="5" fill="#E2E8F0" opacity="0.85"/>
+                            <circle cx="67" cy="106" r="3.5" fill="#CBD5E1" opacity="0.7"/>
+                            <circle cx="124" cy="112" r="5" fill="#E2E8F0" opacity="0.85"/>
+                            <circle cx="133" cy="106" r="3.5" fill="#CBD5E1" opacity="0.7"/>
+                        </g>
+                        <!-- Sourcils grognons (cachés par défaut) -->
+                        <g id="dragon-brows-grumpy" class="hidden">
+                            <path d="M68 82 L90 90" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M132 82 L110 90" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- Yeux fermés (Dort) -->
+                        <g id="dragon-eyes-sleeping">
+                            <path d="M70 94 Q80 102 90 94" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                            <path d="M110 94 Q120 102 130 94" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <!-- Yeux plissés de rire (Hihihi) -->
+                        <g id="dragon-eyes-laughing" class="hidden">
+                            <path d="M70 94 Q80 83 90 94" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                            <path d="M110 94 Q120 83 130 94" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <!-- Grands yeux Manga brillants (Réveillé) -->
+                        <g id="dragon-eyes-awake" class="hidden">
+                            <circle cx="80" cy="90" r="10" fill="#1E1B4B"/>
+                            <circle cx="83" cy="86" r="4" fill="#FFFFFF"/>
+                            <circle cx="77" cy="93" r="2" fill="#FB923C"/>
+                            <circle cx="120" cy="90" r="10" fill="#1E1B4B"/>
+                            <circle cx="123" cy="86" r="4" fill="#FFFFFF"/>
+                            <circle cx="117" cy="93" r="2" fill="#FB923C"/>
+                        </g>
+                        <!-- Sourire joueur -->
+                        <path id="dragon-mouth" d="M88 130 Q100 140 112 130" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <!-- Petites dents mignonnes -->
+                        <polygon points="92,132 95,137 98,133" fill="#FFFFFF"/>
+                        <polygon points="108,132 105,137 102,133" fill="#FFFFFF"/>
+                        <!-- Joues orange lumineux -->
+                        <circle cx="67" cy="108" r="7" fill="#FB923C" opacity="0.75"/>
+                        <circle cx="133" cy="108" r="7" fill="#FB923C" opacity="0.75"/>
+                    </svg>
+
+                    <!-- Petits Zzz flottants -->
+                    <div id="zzz-container" class="absolute -top-2 right-4 font-manga font-bold text-orange-300 text-2xl pointer-events-none">
+                        <span class="inline-block zzz-anim">Z</span>
+                        <span class="inline-block zzz-anim-delay text-xl">z</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="mt-4">
+                <button onclick="tickleDragon()" class="btn-manga bg-gradient-to-r from-orange-500 to-purple-600 text-white font-manga text-lg font-bold px-7 py-3 rounded-2xl cursor-pointer">
+                    🪶 Chatouiller Ryu !
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MISSION 3 : ÉNIGMES GALACTIQUES DYNAMIQUES (NIVEAU 9 ANS)  -->
+        <!-- ========================================================= -->
+        <section id="screen-step3" class="hidden-screen w-full manga-panel rounded-3xl p-5 sm:p-8 text-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-3">
+                <span class="bg-amber-500/25 border border-amber-400/60 text-amber-300 px-3 py-1 rounded-full">Mission 3 : Énigmes</span>
+                <span id="riddle-counter" class="text-purple-200 text-base font-extrabold">Énigme 1 / 3</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                L'Ordinateur de Bord du Vaisseau 🤖🧠
+            </h2>
+            <p class="text-purple-200 text-sm sm:text-base mb-5">
+                Résous ces <strong>3 défis</strong> pour ouvrir le labyrinthe ! (Aucune erreur ne fait perdre, essaie librement !)
+            </p>
+
+            <!-- Boîte de la question courante -->
+            <div class="bg-purple-950/90 border-2 border-orange-400/65 rounded-2xl p-5 sm:p-6 mb-5 shadow-inner">
+                <div id="riddle-badge" class="inline-block bg-orange-500/25 text-orange-300 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                    Devinette à trou
+                </div>
+                <p id="riddle-question" class="text-lg sm:text-xl font-bold text-white leading-relaxed">
+                    Chargement de l'énigme...
+                </p>
+            </div>
+
+            <!-- Feedback bienveillant immédiat -->
+            <div id="riddle-feedback" class="min-h-[36px] text-base font-bold mb-4 flex items-center justify-center"></div>
+
+            <!-- Boutons de réponses (Gros boutons tactiles) -->
+            <div id="riddle-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Généré dynamiquement en JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MISSION 4 : MINI-LABYRINTHE PROCÉDURAL DES ANIMAUX        -->
+        <!-- ========================================================= -->
+        <section id="screen-step4" class="hidden-screen w-full manga-panel rounded-3xl p-5 sm:p-8 text-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+                <span class="bg-purple-500/30 border border-purple-400/60 text-purple-200 px-3 py-1 rounded-full">Mission 4 : Labyrinthe</span>
+                <span class="text-orange-300 text-sm sm:text-base font-extrabold">Objectif : Portail 🌀</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">
+                Le Labyrinthe des Animaux Cosmiques 🦊🌌
+            </h2>
+            <p class="text-purple-200 text-xs sm:text-sm mb-3">
+                Guide le <strong>Renard Astronaute 🦊</strong> jusqu'au <strong>Portail Magique 🌀</strong> ! Passe voir les animaux rigolos en chemin.
+            </p>
+
+            <!-- Bulle de dialogue des animaux rencontrés dans le labyrinthe -->
+            <div id="maze-speech" class="bg-purple-950/90 border border-orange-400/60 text-orange-200 font-bold text-sm sm:text-base px-4 py-2 rounded-2xl mb-3 min-h-[42px] flex items-center justify-center">
+                "Utilise les flèches ou touche une case voisine pour avancer !"
+            </div>
+
+            <!-- Grille du Labyrinthe 7x7 générée aléatoirement -->
+            <div id="maze-container" class="maze-grid mb-4"></div>
+
+            <!-- Pavé directionnel tactile grand format (idéal mobile/tablette) -->
+            <div class="flex flex-col items-center gap-1.5 select-none">
+                <button onclick="movePlayer(0, -1)" class="btn-manga w-14 h-12 bg-purple-900 hover:bg-purple-800 border-2 border-orange-400/70 rounded-xl text-white text-xl font-bold flex items-center justify-center cursor-pointer" aria-label="Haut">
+                    ⬆️
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="movePlayer(-1, 0)" class="btn-manga w-14 h-12 bg-purple-900 hover:bg-purple-800 border-2 border-orange-400/70 rounded-xl text-white text-xl font-bold flex items-center justify-center cursor-pointer" aria-label="Gauche">
+                        ⬅️
+                    </button>
+                    <button onclick="movePlayer(0, 1)" class="btn-manga w-14 h-12 bg-purple-900 hover:bg-purple-800 border-2 border-orange-400/70 rounded-xl text-white text-xl font-bold flex items-center justify-center cursor-pointer" aria-label="Bas">
+                        ⬇️
+                    </button>
+                    <button onclick="movePlayer(1, 0)" class="btn-manga w-14 h-12 bg-purple-900 hover:bg-purple-800 border-2 border-orange-400/70 rounded-xl text-white text-xl font-bold flex items-center justify-center cursor-pointer" aria-label="Droite">
+                        ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MISSION 5 : LE COFFRE-FORT STELLAIRE                      -->
+        <!-- ========================================================= -->
+        <section id="screen-step5" class="hidden-screen w-full manga-panel rounded-3xl p-6 sm:p-10 text-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-3">
+                <span class="bg-orange-500/25 border border-orange-400/60 text-orange-300 px-3 py-1 rounded-full">Mission 5 : Finale</span>
+                <span class="text-amber-300 text-base font-extrabold">Coffre trouvé ! 🎉</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                Tu as obtenu la Clé Laser Dorée ! 🔑⚡
+            </h2>
+            <p class="text-purple-200 text-base mb-6">
+                Appuie sur le <strong>Coffre-Fort Stellaire</strong> pour libérer votre cadeau virtuel !
+            </p>
+
+            <div class="flex flex-col items-center justify-center my-3">
+                <div onclick="openVault()" class="vault-glow relative w-48 h-44 bg-gradient-to-b from-purple-900 to-indigo-950 rounded-3xl border-4 border-orange-400 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-6">
+                    <svg class="w-36 h-36" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Corps du coffre futuriste violet & orange -->
+                        <rect x="28" y="70" width="144" height="84" rx="16" fill="#4C1D95" stroke="#FB923C" stroke-width="5"/>
+                        <!-- Couvercle -->
+                        <path d="M28 76 C28 36, 172 36, 172 76 Z" fill="#6D28D9" stroke="#FB923C" stroke-width="5"/>
+                        <!-- Bandes néon dorées -->
+                        <rect x="50" y="44" width="12" height="110" fill="#FBBF24"/>
+                        <rect x="138" y="44" width="12" height="110" fill="#FBBF24"/>
+                        <!-- Serrure holographique -->
+                        <circle cx="100" cy="84" r="22" fill="#1E1B4B" stroke="#FBBF24" stroke-width="4"/>
+                        <circle cx="100" cy="84" r="8" fill="#F97316"/>
+                    </svg>
+                    <span class="absolute -top-3 -right-3 text-3xl animate-bounce">🌟</span>
+                </div>
+
+                <button onclick="openVault()" class="btn-manga bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 text-slate-950 font-manga text-xl font-bold px-8 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                    <span class="text-2xl">🔑</span>
+                    <span>Ouvrir le Coffre Stellaire !</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ÉCRAN FINAL : CARTE DE VŒUX DIGITALE SCI-FI MANGA         -->
+        <!-- ========================================================= -->
+        <section id="screen-card" class="hidden-screen w-full manga-card-frame halftone-bg rounded-3xl p-5 sm:p-9 text-center relative overflow-hidden">
+            
+            <!-- Badges Manga Supérieurs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                <span class="bg-orange-500/30 border border-orange-400 text-orange-200 font-extrabold px-3.5 py-1 rounded-full text-xs sm:text-sm">
+                    🏆 RANG : HÉROS GALACTIQUE
+                </span>
+                <span class="bg-purple-500/30 border border-purple-300 text-purple-100 font-extrabold px-3.5 py-1 rounded-full text-xs sm:text-sm">
+                    🐉 DRAGON APPRIVOISÉ
+                </span>
+            </div>
+
+            <!-- Illustration Centrale Sci-Fi Manga (Dragon + Vaisseau + Renard + Étoiles) -->
+            <div class="flex items-center justify-center gap-4 text-4xl sm:text-5xl mb-3 animate-float-slow">
+                <span>🚀</span>
+                <span>🐉</span>
+                <span>🦊</span>
+                <span>🌟</span>
+            </div>
+
+            <!-- Titre dynamique avec Nabila et Adam -->
+            <h2 id="card-title" class="text-2xl sm:text-4xl font-bold text-white mb-5 leading-snug drop-shadow">
+                Pour toi <span class="text-orange-300">Nabila</span> et le super héros <span class="text-purple-200">Adam</span> !
+            </h2>
+
+            <!-- Corps de la carte style dialogue de Manga coloré -->
+            <div class="bg-purple-950/80 backdrop-blur-md rounded-2xl p-5 sm:p-7 border-2 border-orange-400/70 text-left sm:text-center shadow-xl mb-6 relative">
+                <p id="card-message" class="text-slate-100 text-base sm:text-lg leading-relaxed whitespace-pre-line font-semibold">Transmission réussie ! Ryu le dragon cosmique🐉 et le renard astronaute🦊 vous félicitent pour cette mission accomplie avec brio
+
+Je vous souhaite une année extraordinaire remplie d'aventures géniales, de découvertes passionnantes, de fous rires et de super moments tous les deux.
+
+Gardez toujours vos super- pouvoirs, votre créativité et votre belle énergie : ensemble vous formez une équipe légendaire et invincible !💪🏽👑</p>
+                
+                <div class="mt-5 pt-4 border-t border-orange-400/30 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-orange-300">
+                        ★ ÉDITION SPÉCIALE COSMOS ★
+                    </span>
+                    <p id="card-signature" class="font-manga text-lg sm:text-xl font-bold text-amber-300">
+                        Avec tout mon Amour pour vous, Tata Véro💞✨💖
+                    </p>
+                </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="replayGame()" class="btn-manga w-full sm:w-auto bg-gradient-to-r from-purple-500 to-indigo-600 border border-purple-300/40 text-white font-manga text-lg font-bold px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>🔄</span>
+                    <span>Rejouer l'aventure</span>
+                </button>
+
+                <button onclick="triggerShootingStarShower()" class="btn-manga w-full sm:w-auto bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-400 text-slate-950 font-manga text-lg font-bold px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>🌠</span>
+                    <span>Pluie d'étoiles</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page discret -->
+    <footer class="w-full max-w-2xl text-center text-xs text-purple-300/80 mt-4 z-20 px-2 leading-relaxed">
+        Créer avec bienveillance pour Adam le guerrier 🧡💜<br>
+        Dans un univers de science fiction sans chrono ni stress où le temps n'existe pas pour laisser place à l'Amour du moment présent 💝
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE                               -->
+    <!-- ========================================================= -->
+    <script>
+        /* -----------------------------------------------------------
+           1. AUDIO DOUX SYNTHÉTIQUE (DÉSACTIVÉ PAR DÉFAUT)
+           ----------------------------------------------------------- */
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+
+            if (soundEnabled) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                icon.textContent = '🎵';
+                label.textContent = 'Sons doux activés';
+                playSoftNote(523.25, 0.15);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Sons coupés';
+            }
+        }
+
+        function playSoftNote(freq, duration = 0.22, delay = 0, type = 'sine') {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const now = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) {}
+        }
+
+        // Petit bruit rigolo de rire / gloussement doux de dragon
+        function playDragonGiggleSound() {
+            if (!soundEnabled || !audioCtx) return;
+            const notes = [520, 660, 580, 740, 640];
+            notes.forEach((n, i) => {
+                playSoftNote(n, 0.11, i * 0.075, 'triangle');
+            });
+        }
+
+        // Petit grognement rigolo grave tout doux
+        function playDragonGrumbleSound() {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(195, now);
+                osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.34);
+            } catch (e) {}
+        }
+
+        function playSuccessMelody() {
+            playSoftNote(523.25, 0.22, 0);
+            playSoftNote(659.25, 0.22, 0.09);
+            playSoftNote(783.99, 0.22, 0.18);
+            playSoftNote(1046.50, 0.4, 0.27);
+        }
+
+        /* -----------------------------------------------------------
+           2. NAVIGATION & BARRE DE PROGRESSION GLOBALE
+           ----------------------------------------------------------- */
+        let currentMission = 0;
+
+        function showScreen(screenId, missionNumber = 0) {
+            currentMission = missionNumber;
+            const screens = ['screen-intro', 'screen-step1', 'screen-step2', 'screen-step3', 'screen-step4', 'screen-step5', 'screen-card'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden-screen');
+                } else {
+                    el.classList.add('hidden-screen');
+                }
+            });
+
+            const progressWrap = document.getElementById('global-progress-wrap');
+            if (missionNumber >= 1 && missionNumber <= 5) {
+                progressWrap.classList.remove('hidden');
+                document.getElementById('global-step-label').textContent = `Mission ${missionNumber} / 5`;
+                const pct = missionNumber * 20;
+                document.getElementById('global-step-percent').textContent = `${pct}%`;
+                document.getElementById('global-progress-bar').style.width = `${pct}%`;
+            } else {
+                progressWrap.classList.add('hidden');
+            }
+        }
+
+        /* -----------------------------------------------------------
+           3. MISSION 1 : ATTRAPER LES 8 ÉTOILES D'ÉNERGIE COSMIQUE
+           ----------------------------------------------------------- */
+        let caughtCount = 0;
+        const targetCount = 8;
+        let spawnInterval = null;
+
+        const cosmicItems = [
+            { emoji: '⭐', word: 'Énergie +100% !' },
+            { emoji: '🛸', word: 'Turbo Soucoupe !' },
+            { emoji: '💎', word: 'Cristal Manga !' },
+            { emoji: '⚡', word: 'Super Éclair !' },
+            { emoji: '🪐', word: 'Anneau Cosmique !' },
+            { emoji: '🚀', word: 'Vitesse Lumière !' },
+            { emoji: '☄️', word: 'Comète Magique !' },
+            { emoji: '👾', word: 'Bonus Pixel !' }
+        ];
+
+        function startMission1() {
+            caughtCount = 0;
+            updateStep1UI();
+            showScreen('screen-step1', 1);
+            playSoftNote(440, 0.2);
+
+            const arena = document.getElementById('cosmic-arena');
+            arena.innerHTML = '';
+
+            for (let i = 0; i < 4; i++) {
+                spawnCosmicOrb();
+            }
+
+            clearInterval(spawnInterval);
+            spawnInterval = setInterval(() => {
+                if (caughtCount < targetCount && arena.children.length < 6) {
+                    spawnCosmicOrb();
+                }
+            }, 1050);
+        }
+
+        function spawnCosmicOrb() {
+            const arena = document.getElementById('cosmic-arena');
+            if (!arena) return;
+
+            const itemData = cosmicItems[Math.floor(Math.random() * cosmicItems.length)];
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'cosmic-orb text-3xl sm:text-4xl w-16 h-16 sm:w-20 sm:h-20';
+            el.textContent = itemData.emoji;
+            el.setAttribute('aria-label', itemData.word);
+
+            const arenaWidth = arena.clientWidth || 300;
+            const arenaHeight = arena.clientHeight || 330;
+            const maxX = Math.max(20, arenaWidth - 88);
+            const maxY = Math.max(20, arenaHeight - 88);
+
+            const startX = 12 + Math.random() * maxX;
+            const startY = 12 + Math.random() * maxY;
+
+            el.style.left = `${startX}px`;
+            el.style.top = `${startY}px`;
+            el.style.animation = `floatOrb ${2.8 + Math.random() * 2}s ease-in-out infinite`;
+
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (el.dataset.caught) return;
+                el.dataset.caught = 'true';
+
+                caughtCount++;
+                playSoftNote(440 + (caughtCount * 50), 0.18);
+
+                showFeedbackBubble(arena, startX, startY, itemData.word);
+
+                el.style.transform = 'scale(1.35)';
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 180);
+
+                updateStep1UI();
+
+                if (caughtCount >= targetCount) {
+                    clearInterval(spawnInterval);
+                    playSuccessMelody();
+                    triggerMiniStars();
+                    setTimeout(() => {
+                        startMission2();
+                    }, 850);
+                } else {
+                    setTimeout(spawnCosmicOrb, 280);
+                }
+            });
+
+            arena.appendChild(el);
+        }
+
+        function showFeedbackBubble(container, x, y, text) {
+            const bubble = document.createElement('div');
+            bubble.className = 'feedback-bubble bg-gradient-to-r from-orange-400 to-purple-500 text-white font-manga font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-lg';
+            bubble.textContent = text;
+            const safeX = Math.min(Math.max(10, x - 15), (container.clientWidth || 300) - 155);
+            const safeY = Math.max(18, y);
+            bubble.style.left = `${safeX}px`;
+            bubble.style.top = `${safeY}px`;
+            container.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), 1200);
+        }
+
+        function updateStep1UI() {
+            const clamped = Math.min(caughtCount, targetCount);
+            document.getElementById('step1-counter').textContent = `${clamped} / ${targetCount} étoiles`;
+            document.getElementById('mood-bar').style.width = `${(clamped / targetCount) * 100}%`;
+        }
+
+        /* -----------------------------------------------------------
+           4. MISSION 2 : LES CHATOUILLES DE RYU LE DRAGON COSMIQUE
+           ----------------------------------------------------------- */
+        let tickleCount = 0;
+        const targetTickles = 5;
+
+        // Étapes drôles avec expressions faciales, animations et sons dédiés
+        const dragonTickleSteps = [
+            {
+                text: "« Arrête ! Ça chatouille mes écailles ! Hihihi ! » 🐉",
+                mood: "laughing",
+                anim: "anim-giggle",
+                sound: "giggle"
+            },
+            {
+                text: "« Grrr... Laisse-moi dormir encore 1000 ans ! » 😤💤",
+                mood: "grumpy",
+                anim: "anim-grumpy",
+                sound: "grumble"
+            },
+            {
+                text: "« Hé ! Pas sous les ailes ! Je vais cracher des paillettes ! » ✨😂",
+                mood: "laughing",
+                anim: "anim-jump",
+                sound: "giggle"
+            },
+            {
+                text: "« Non mais oh ! Je suis un terrible dragon... pfffrt hihihi ! » 🤭🔥",
+                mood: "grumpy",
+                anim: "anim-giggle",
+                sound: "grumble"
+            },
+            {
+                text: "« ROAAAR-HAHA ! C'est bon, je suis réveillé ! En route Adam ! » 🚀🐉",
+                mood: "awake",
+                anim: "anim-jump",
+                sound: "success"
+            }
+        ];
+
+        function setDragonFace(mood) {
+            const sleeping = document.getElementById('dragon-eyes-sleeping');
+            const laughing = document.getElementById('dragon-eyes-laughing');
+            const awake = document.getElementById('dragon-eyes-awake');
+            const brows = document.getElementById('dragon-brows-grumpy');
+            const smoke = document.getElementById('dragon-smoke');
+
+            sleeping.classList.add('hidden');
+            laughing.classList.add('hidden');
+            awake.classList.add('hidden');
+            brows.classList.add('hidden');
+            smoke.classList.add('hidden');
+
+            if (mood === 'sleeping') {
+                sleeping.classList.remove('hidden');
+            } else if (mood === 'laughing') {
+                laughing.classList.remove('hidden');
+            } else if (mood === 'grumpy') {
+                sleeping.classList.remove('hidden');
+                brows.classList.remove('hidden');
+                smoke.classList.remove('hidden');
+            } else if (mood === 'awake') {
+                awake.classList.remove('hidden');
+            }
+        }
+
+        function startMission2() {
+            tickleCount = 0;
+            document.getElementById('step2-counter').textContent = `Chatouilles : 0 / ${targetTickles}`;
+            document.getElementById('dragon-speech').textContent = "« Grrr... Zzz... Je rêve de pizzas cosmiques... »";
+            setDragonFace('sleeping');
+            document.getElementById('zzz-container').classList.remove('hidden');
+            showScreen('screen-step2', 2);
+        }
+
+        function tickleDragon() {
+            if (tickleCount >= targetTickles) return;
+
+            const stepData = dragonTickleSteps[tickleCount];
+            tickleCount++;
+
+            // Animation du corps & battement des ailes
+            const svg = document.getElementById('dragon-svg');
+            const wingL = document.getElementById('dragon-wing-left');
+            const wingR = document.getElementById('dragon-wing-right');
+
+            svg.classList.remove('anim-giggle', 'anim-grumpy', 'anim-jump');
+            wingL.classList.remove('wing-flap-l');
+            wingR.classList.remove('wing-flap-r');
+            void svg.offsetWidth;
+
+            svg.classList.add(stepData.anim);
+            wingL.classList.add('wing-flap-l');
+            wingR.classList.add('wing-flap-r');
+
+            // Expression & dialogue
+            setDragonFace(stepData.mood);
+            document.getElementById('step2-counter').textContent = `Chatouilles : ${tickleCount} / ${targetTickles}`;
+            document.getElementById('dragon-speech').textContent = stepData.text;
+
+            // Effet sonore rigolo adapté
+            if (stepData.sound === 'giggle') {
+                playDragonGiggleSound();
+            } else if (stepData.sound === 'grumble') {
+                playDragonGrumbleSound();
+            } else if (stepData.sound === 'success') {
+                playSuccessMelody();
+            }
+
+            if (tickleCount >= targetTickles) {
+                document.getElementById('zzz-container').classList.add('hidden');
+                triggerMiniStars();
+
+                setTimeout(() => {
+                    startMission3();
+                }, 1450);
+            }
+        }
+
+        /* -----------------------------------------------------------
+           5. MISSION 3 : ÉNIGMES & CALCULS RÉGÉNÉRÉS À CHAQUE PARTIE
+           ----------------------------------------------------------- */
+        // Banque variée de devinettes simples et drôles (niveau 9 ans)
+        const wordRiddlePool = [
+            {
+                badge: "Devinette à trou 🧩",
+                question: "« J'ai des ailes, des écailles brillantes et j'adore griller des guimauves avec mon souffle de feu. Je suis un ______ ! »",
+                options: ["🐉 Dragon", "🐧 Pingouin", "🌵 Cactus"],
+                correctIndex: 0,
+                hint: "Indice : C'est le meilleur ami de Ryu dans l'espace !",
+                successMsg: "Exact ! Un Dragon ! Ryu est super fier de toi ! 🔥"
+            },
+            {
+                badge: "Devinette de l'Espace 🚀",
+                question: "« Je brille très fort dans le ciel la nuit et je guide les vaisseaux spatiaux comme un phare doré. Je suis une ______ ! »",
+                options: ["🍕 Pizza", "⭐ Étoile", "🧦 Chaussette"],
+                correctIndex: 1,
+                hint: "Indice : On en attrape plein dans l'espace !",
+                successMsg: "Bravo ! Une Étoile ! Tu éclaires toute la galaxie ! ✨"
+            },
+            {
+                badge: "Devinette Rigolote 🦊",
+                question: "« J'ai une belle queue touffue orange, un casque spatial et j'adore explorer les planètes. Je suis un ______ ! »",
+                options: ["🐊 Crocodile", "🐢 Tortue", "🦊 Renard"],
+                correctIndex: 2,
+                hint: "Indice : C'est le héros du labyrinthe de la prochaine mission !",
+                successMsg: "Génial ! Un Renard ! Il est prêt pour le labyrinthe ! 🚀"
+            },
+            {
+                badge: "Devinette Mystère 🪐",
+                question: "« Je suis une grosse planète entourée de magnifiques anneaux lumineux dans le système solaire. Je suis ______ ! »",
+                options: ["🪐 Saturne", "🍌 Banane", "🚲 Vélo"],
+                correctIndex: 0,
+                hint: "Indice : Mon nom commence par la lettre S !",
+                successMsg: "Super ! Saturne et ses anneaux géants ! 🪐"
+            },
+            {
+                badge: "Devinette Manga 🤖",
+                question: "« Je suis fait de métal brillant, j'ai des boutons clignotants et je dis 'Bip-Boup' pour aider les astronautes. Je suis un ______ ! »",
+                options: ["🤖 Robot", "🐘 Éléphant", "🍉 Pastèque"],
+                correctIndex: 0,
+                hint: "Indice : Bip-Boup ! Mon nom commence par R !",
+                successMsg: "Bip-Boup ! Bravo, c'est un Robot ! 🤖⚡"
+            },
+            {
+                badge: "Devinette Nocturne 🦉",
+                question: "« J'ai de grands yeux ronds pour voir dans le noir, des plumes douces et je fais 'Hou-Hou !'. Je suis un ______ ! »",
+                options: ["🦈 Requin", "🦉 Hibou", "🦒 Girafe"],
+                correctIndex: 1,
+                hint: "Indice : C'est un oiseau de nuit très malin !",
+                successMsg: "Hou-hou ! Exact, un Hibou ! 🦉🌟"
+            },
+            {
+                badge: "Devinette des Mers 🐙",
+                question: "« J'ai huit longs bras souples pour faire des super câlins sous l'océan ou dans l'espace. Je suis un ______ ! »",
+                options: ["🐙 Poulpe", "🐎 Cheval", "🦔 Hérisson"],
+                correctIndex: 0,
+                hint: "Indice : On m'appelle aussi la pieuvre !",
+                successMsg: "Bloup-bloup ! Oui, un Poulpe ! 🐙💜"
+            }
+        ];
+
+        // Générateur dynamique de calculs adaptés à un enfant de 9 ans (CE2/CM1)
+        function generateMathRiddles() {
+            const riddles = [];
+
+            // Calcul 1 : Addition ou Soustraction amusante (nombres entre 11 et 35)
+            const isAddition = Math.random() > 0.35;
+            if (isAddition) {
+                const a = 12 + Math.floor(Math.random() * 18); // 12 à 29
+                const b = 6 + Math.floor(Math.random() * 13);  // 6 à 18
+                const ans = a + b;
+                const wrong1 = ans - (2 + Math.floor(Math.random() * 3));
+                const wrong2 = ans + (2 + Math.floor(Math.random() * 4));
+                const choices = shuffleArray([
+                    { label: `${ans} cristaux`, isCorrect: true },
+                    { label: `${wrong1} cristaux`, isCorrect: false },
+                    { label: `${wrong2} cristaux`, isCorrect: false }
+                ]);
+                riddles.push({
+                    badge: "Calcul Spatial 🔢",
+                    question: `Le vaisseau a ${a} cristaux d'énergie et tu en trouves ${b} de plus dans un astéroïde. Combien en as-tu en tout ? (${a} + ${b})`,
+                    options: choices.map(c => c.label),
+                    correctIndex: choices.findIndex(c => c.isCorrect),
+                    hint: `Indice : Commence par ajouter ${a} + ${b} doucement !`,
+                    successMsg: `Bravo ! ${a} + ${b} = ${ans} cristaux ! Réacteurs chargés ! ⚡`
+                });
+            } else {
+                const total = 20 + Math.floor(Math.random() * 15); // 20 à 34
+                const used = 5 + Math.floor(Math.random() * 9);    // 5 à 13
+                const ans = total - used;
+                const wrong1 = ans + 3;
+                const wrong2 = ans - 2;
+                const choices = shuffleArray([
+                    { label: `${ans} étoiles`, isCorrect: true },
+                    { label: `${wrong1} étoiles`, isCorrect: false },
+                    { label: `${wrong2} étoiles`, isCorrect: false }
+                ]);
+                riddles.push({
+                    badge: "Calcul Spatial 🔢",
+                    question: `Ryu avait ${total} étoiles dorées et il en a donné ${used} à son ami le Renard. Combien lui en reste-t-il ? (${total} − ${used})`,
+                    options: choices.map(c => c.label),
+                    correctIndex: choices.findIndex(c => c.isCorrect),
+                    hint: `Indice : Compte à rebours de ${used} en partant de ${total} !`,
+                    successMsg: `Génial ! ${total} − ${used} = ${ans} étoiles ! 🌟`
+                });
+            }
+
+            // Calcul 2 : Petite multiplication niveau 9 ans (tables de 2, 3, 4, 5 ou 10)
+            const tables = [2, 3, 4, 5, 10];
+            const multA = tables[Math.floor(Math.random() * tables.length)];
+            const multB = 3 + Math.floor(Math.random() * 6); // 3 à 8
+            const multAns = multA * multB;
+            const mWrong1 = multAns + multA;
+            const mWrong2 = Math.max(2, multAns - multA);
+            const multChoices = shuffleArray([
+                { label: `${multAns} ailes`, isCorrect: true },
+                { label: `${mWrong1} ailes`, isCorrect: false },
+                { label: `${mWrong2} ailes`, isCorrect: false }
+            ]);
+
+            riddles.push({
+                badge: "Défi des Dragons 🐉",
+                question: `${multB} bébés dragons de l'espace ont chacun ${multA} ailes magiques. Combien cela fait-il d'ailes en tout ? (${multB} × ${multA})`,
+                options: multChoices.map(c => c.label),
+                correctIndex: multChoices.findIndex(c => c.isCorrect),
+                hint: `Indice : C'est ${multB} paquets de ${multA} !`,
+                successMsg: `Incroyable ! ${multB} × ${multA} = ${multAns} ailes ! Accès au labyrinthe débloqué ! 🌀`
+            });
+
+            return riddles;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        let activeRiddles = [];
+        let lastWordRiddleIdx = -1;
+        let currentRiddleIndex = 0;
+        let riddleLocked = false;
+
+        function prepareNewRiddles() {
+            // Choisir une devinette différente de la partie précédente
+            let idx = Math.floor(Math.random() * wordRiddlePool.length);
+            if (idx === lastWordRiddleIdx && wordRiddlePool.length > 1) {
+                idx = (idx + 1) % wordRiddlePool.length;
+            }
+            lastWordRiddleIdx = idx;
+
+            const chosenWordRiddle = wordRiddlePool[idx];
+            const mathRiddles = generateMathRiddles();
+
+            activeRiddles = [chosenWordRiddle, ...mathRiddles];
+        }
+
+        function startMission3() {
+            prepareNewRiddles();
+            currentRiddleIndex = 0;
+            riddleLocked = false;
+            showScreen('screen-step3', 3);
+            renderRiddle();
+        }
+
+        function renderRiddle() {
+            riddleLocked = false;
+            const data = activeRiddles[currentRiddleIndex];
+            document.getElementById('riddle-counter').textContent = `Énigme ${currentRiddleIndex + 1} / ${activeRiddles.length}`;
+            document.getElementById('riddle-badge').textContent = data.badge;
+            document.getElementById('riddle-question').textContent = data.question;
+            document.getElementById('riddle-feedback').textContent = "";
+
+            const optionsGrid = document.getElementById('riddle-options');
+            optionsGrid.innerHTML = '';
+
+            data.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-manga bg-purple-900 hover:bg-purple-800 border-2 border-orange-400/70 text-white font-manga text-lg font-bold py-4 px-4 rounded-2xl cursor-pointer transition-all';
+                btn.textContent = optText;
+                btn.onclick = () => checkRiddleAnswer(idx, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function checkRiddleAnswer(selectedIndex, btnElement) {
+            if (riddleLocked) return;
+            const data = activeRiddles[currentRiddleIndex];
+            const feedbackEl = document.getElementById('riddle-feedback');
+
+            if (selectedIndex === data.correctIndex) {
+                riddleLocked = true;
+                btnElement.classList.remove('bg-purple-900', 'border-orange-400/70', 'text-white');
+                btnElement.classList.add('bg-amber-400', 'text-slate-950', 'border-yellow-200');
+                feedbackEl.className = 'min-h-[36px] text-amber-300 text-base font-extrabold mb-4 flex items-center justify-center';
+                feedbackEl.textContent = data.successMsg;
+
+                playSuccessMelody();
+                triggerMiniStars();
+
+                setTimeout(() => {
+                    currentRiddleIndex++;
+                    if (currentRiddleIndex < activeRiddles.length) {
+                        renderRiddle();
+                    } else {
+                        startMission4();
+                    }
+                }, 1350);
+            } else {
+                playSoftNote(300, 0.2);
+                btnElement.classList.add('opacity-50');
+                feedbackEl.className = 'min-h-[36px] text-orange-300 text-sm sm:text-base font-bold mb-4 flex items-center justify-center';
+                feedbackEl.textContent = `Presque ! ${data.hint}`;
+            }
+        }
+
+        /* -----------------------------------------------------------
+           6. MISSION 4 : GÉNÉRATEUR DE LABYRINTHE PROCÉDURAL (7x7)
+           ----------------------------------------------------------- */
+        let mazeLayout = [];
+        let playerPos = { x: 0, y: 0 };
+        const goalPos = { x: 6, y: 6 };
+        let spaceAnimals = [];
+
+        const animalTemplates = [
+            { emoji: '🐙', msg: "Le Poulpe Cosmique : « Bloup ! Continue par là, champion ! »" },
+            { emoji: '🦉', msg: "Le Hibou Étoilé : « Hou-hou ! Super sens de l'orientation ! »" },
+            { emoji: '🐼', msg: "Le Panda Galactique : « Miam des bambous lunaires ! Plus très loin ! »" },
+            { emoji: '🐱', msg: "Le Chat-Robot : « Miaou-Bip-Bip ! Le portail t'attend ! »" },
+            { emoji: '🐢', msg: "La Tortue Comète : « Tranquille et sûr, tu vas y arriver ! »" }
+        ];
+
+        // Génère un nouveau labyrinthe 7x7 garanti 100% résoluble à chaque partie
+        function generateRandomMaze() {
+            const size = 7;
+            // Initialiser tout en murs (1)
+            const grid = Array.from({ length: size }, () => Array(size).fill(1));
+            const visited = Array.from({ length: size }, () => Array(size).fill(false));
+
+            // Parcours en profondeur (Recursive Backtracker) sur les cases paires (0, 2, 4, 6)
+            function carve(cx, cy) {
+                visited[cy][cx] = true;
+                grid[cy][cx] = 0;
+
+                const dirs = shuffleArray([
+                    { dx: 0, dy: -2 },
+                    { dx: 2, dy: 0 },
+                    { dx: 0, dy: 2 },
+                    { dx: -2, dy: 0 }
+                ]);
+
+                for (const d of dirs) {
+                    const nx = cx + d.dx;
+                    const ny = cy + d.dy;
+                    if (nx >= 0 && nx < size && ny >= 0 && ny < size && !visited[ny][nx]) {
+                        // Casser le mur intermédiaire
+                        grid[cy + d.dy / 2][cx + d.dx / 2] = 0;
+                        carve(nx, ny);
+                    }
+                }
+            }
+
+            carve(0, 0);
+
+            // Ouvrir 2 ou 3 raccourcis supplémentaires pour rendre la balade fluide et amusante
+            let extraOpenings = 0;
+            let attempts = 0;
+            while (extraOpenings < 3 && attempts < 40) {
+                attempts++;
+                const rx = 1 + Math.floor(Math.random() * (size - 2));
+                const ry = 1 + Math.floor(Math.random() * (size - 2));
+                if (grid[ry][rx] === 1) {
+                    grid[ry][rx] = 0;
+                    extraOpenings++;
+                }
+            }
+
+            grid[0][0] = 0;
+            grid[size - 1][size - 1] = 0;
+            mazeLayout = grid;
+
+            // Lister toutes les cases libres (hors départ et arrivée) pour placer les animaux
+            const freeCells = [];
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    if (grid[y][x] === 0 && !(x === 0 && y === 0) && !(x === goalPos.x && y === goalPos.y)) {
+                        freeCells.push({ x, y });
+                    }
+                }
+            }
+
+            const shuffledCells = shuffleArray(freeCells);
+            const shuffledAnimals = shuffleArray(animalTemplates);
+            spaceAnimals = [];
+
+            const count = Math.min(4, shuffledCells.length);
+            for (let i = 0; i < count; i++) {
+                spaceAnimals.push({
+                    x: shuffledCells[i].x,
+                    y: shuffledCells[i].y,
+                    emoji: shuffledAnimals[i].emoji,
+                    msg: shuffledAnimals[i].msg
+                });
+            }
+        }
+
+        function startMission4() {
+            generateRandomMaze();
+            playerPos = { x: 0, y: 0 };
+            document.getElementById('maze-speech').textContent = "« Nouveau labyrinthe généré ! Guide le Renard 🦊 jusqu'au Portail 🌀 ! »";
+            showScreen('screen-step4', 4);
+            renderMaze();
+        }
+
+        function renderMaze() {
+            const container = document.getElementById('maze-container');
+            container.innerHTML = '';
+
+            for (let y = 0; y < 7; y++) {
+                for (let x = 0; x < 7; x++) {
+                    const cell = document.createElement('div');
+                    const isWall = mazeLayout[y][x] === 1;
+                    const isPlayer = (playerPos.x === x && playerPos.y === y);
+                    const isGoal = (goalPos.x === x && goalPos.y === y);
+                    const animal = spaceAnimals.find(a => a.x === x && a.y === y);
+
+                    cell.className = 'maze-cell ' + (isWall ? 'maze-wall' : 'maze-path');
+
+                    if (isPlayer) {
+                        cell.classList.add('maze-player');
+                        cell.textContent = '🦊';
+                    } else if (isGoal) {
+                        cell.classList.add('maze-goal');
+                        cell.textContent = '🌀';
+                    } else if (animal) {
+                        cell.textContent = animal.emoji;
+                    } else if (isWall) {
+                        cell.textContent = '🪨';
+                        cell.style.fontSize = '1rem';
+                        cell.style.opacity = '0.55';
+                    }
+
+                    // Permet aussi de toucher directement une case adjacente !
+                    if (!isWall) {
+                        cell.onclick = () => {
+                            const dx = x - playerPos.x;
+                            const dy = y - playerPos.y;
+                            if (Math.abs(dx) + Math.abs(dy) === 1) {
+                                movePlayer(dx, dy);
+                            }
+                        };
+                    }
+
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        function movePlayer(dx, dy) {
+            if (currentMission !== 4) return;
+
+            const nextX = playerPos.x + dx;
+            const nextY = playerPos.y + dy;
+
+            if (nextX < 0 || nextX >= 7 || nextY < 0 || nextY >= 7) return;
+            if (mazeLayout[nextY][nextX] === 1) {
+                playSoftNote(240, 0.12);
+                document.getElementById('maze-speech').textContent = "« Oups, un astéroïde bloque ici ! Essaie un autre passage 🚀 »";
+                return;
+            }
+
+            playerPos.x = nextX;
+            playerPos.y = nextY;
+            playSoftNote(520, 0.12);
+
+            const metAnimal = spaceAnimals.find(a => a.x === nextX && a.y === nextY);
+            if (metAnimal) {
+                playSoftNote(680, 0.2);
+                document.getElementById('maze-speech').textContent = metAnimal.msg;
+            }
+
+            renderMaze();
+
+            if (nextX === goalPos.x && nextY === goalPos.y) {
+                document.getElementById('maze-speech').textContent = "« WOUAH ! Portail traversé ! Tu as trouvé le Coffre-Fort Stellaire ! 🎉 »";
+                playSuccessMelody();
+                triggerMiniStars();
+                setTimeout(() => {
+                    showScreen('screen-step5', 5);
+                }, 1100);
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (currentMission !== 4) return;
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault();
+                if (e.key === 'ArrowUp') movePlayer(0, -1);
+                if (e.key === 'ArrowDown') movePlayer(0, 1);
+                if (e.key === 'ArrowLeft') movePlayer(-1, 0);
+                if (e.key === 'ArrowRight') movePlayer(1, 0);
+            }
+        });
+
+        /* -----------------------------------------------------------
+           7. MISSION 5 : OUVERTURE DU COFFRE-FORT STELLAIRE
+           ----------------------------------------------------------- */
+        function openVault() {
+            playSuccessMelody();
+            showScreen('screen-card', 6);
+            triggerShootingStarShower();
+        }
+
+        function replayGame() {
+            playSoftNote(523.25, 0.2);
+            // Relance une toute nouvelle aventure avec nouvelles énigmes, nouveaux calculs et nouveau labyrinthe
+            startMission1();
+        }
+
+        /* -----------------------------------------------------------
+           8. PLUIE D'ÉTOILES FILANTES DORÉES ET ARGENTÉES
+           ----------------------------------------------------------- */
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let shootingStars = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createShootingStars(count) {
+            for (let i = 0; i < count; i++) {
+                const isGold = Math.random() > 0.45;
+                // Palette dorée & argentée lumineuse
+                const headColor = isGold ? '#FFD700' : '#FFFFFF';
+                const tailColor = isGold ? 'rgba(255, 190, 40, 0)' : 'rgba(203, 213, 225, 0)';
+                const glowColor = isGold ? '#FFA500' : '#E2E8F0';
+
+                const speed = 5 + Math.random() * 6;
+                // Trajectoire diagonale douce de haut-droite vers bas-gauche (ou inversement)
+                const angle = Math.PI * 0.65 + (Math.random() - 0.5) * 0.18;
+
+                shootingStars.push({
+                    x: Math.random() * (canvas.width * 1.3),
+                    y: -30 - Math.random() * (canvas.height * 0.6),
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    length: 55 + Math.random() * 65,
+                    size: 2.2 + Math.random() * 2.2,
+                    headColor,
+                    tailColor,
+                    glowColor,
+                    twinkle: Math.random() * Math.PI * 2
+                });
+            }
+            if (!animationFrameId) {
+                animateShootingStars();
+            }
+        }
+
+        function triggerMiniStars() {
+            createShootingStars(14);
+        }
+
+        function triggerShootingStarShower() {
+            playSoftNote(783.99, 0.25, 0);
+            playSoftNote(1046.50, 0.35, 0.1);
+            createShootingStars(42);
+        }
+
+        function drawFourPointStar(ctx, cx, cy, outerRadius, innerRadius, color, glow) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = glow;
+            ctx.fillStyle = color;
+
+            for (let i = 0; i < 8; i++) {
+                const r = i % 2 === 0 ? outerRadius : innerRadius;
+                const a = (i * Math.PI) / 4;
+                const px = cx + Math.cos(a) * r;
+                const py = cy + Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateShootingStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const s = shootingStars[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.twinkle += 0.18;
+
+                // Calcul du point de départ de la traînée
+                const norm = Math.hypot(s.vx, s.vy) || 1;
+                const tailX = s.x - (s.vx / norm) * s.length;
+                const tailY = s.y - (s.vy / norm) * s.length;
+
+                // Dégradé de traînée lumineuse dorée ou argentée
+                const grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+                grad.addColorStop(0, s.headColor);
+                grad.addColorStop(0.35, s.glowColor);
+                grad.addColorStop(1, s.tailColor);
+
+                ctx.save();
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = s.size;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(tailX, tailY);
+                ctx.stroke();
+                ctx.restore();
+
+                // Étoile scintillante à la tête de l'étoile filante
+                const pulse = 1 + Math.sin(s.twinkle) * 0.25;
+                drawFourPointStar(ctx, s.x, s.y, s.size * 2.5 * pulse, s.size * 0.8, s.headColor, s.glowColor);
+
+                // Supprimer une fois sortie de l'écran
+                if (s.y > canvas.height + 100 || s.x < -120) {
+                    shootingStars.splice(i, 1);
+                }
+            }
+
+            if (shootingStars.length > 0) {
+                animationFrameId = requestAnimationFrame(animateShootingStars);
+            } else {
+                animationFrameId = null;
+            }
+        }
+    </script>
+</body>
+</html>
